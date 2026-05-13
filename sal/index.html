@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Operadores JS: Neon Edition</title>
+    <title>Operadores JS: Neon Edition Completo</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
@@ -32,23 +32,21 @@
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: center;
             padding: 3rem 1.5rem;
             
-            /* Sutil grade de fundo para dar textura */
             background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
             linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
             background-size: 30px 30px;
         }
 
         .container {
-            max-width: 1100px;
+            max-width: 1200px;
             width: 100%;
         }
 
         header {
             text-align: center;
-            margin-bottom: 4rem;
+            margin-bottom: 3rem;
         }
 
         h1 {
@@ -60,9 +58,7 @@
             text-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
         }
 
-        .highlight {
-            color: var(--neon-blue);
-        }
+        .highlight { color: var(--neon-blue); }
 
         .subtitle {
             font-size: 1.1rem;
@@ -72,9 +68,21 @@
             font-weight: 300;
         }
 
+        .section-title {
+            width: 100%;
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin: 3rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-idle);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
         }
 
@@ -91,14 +99,12 @@
             word-wrap: break-word;
         }
 
-        /* Efeito Neon no Hover */
         .card:hover {
             border-color: var(--neon-blue);
             box-shadow: 0 0 20px var(--neon-blue-dim), inset 0 0 10px var(--neon-blue-dim);
             transform: translateY(-5px);
         }
 
-        /* Linha superior brilhante nos cards */
         .card::before {
             content: '';
             position: absolute;
@@ -122,7 +128,7 @@
         }
 
         h2 {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 600;
             margin-bottom: 1rem;
             color: #ffffff;
@@ -141,6 +147,7 @@
             border-radius: 8px;
             border-left: 2px solid var(--neon-blue);
             font-size: 0.9rem;
+            margin-top: auto;
         }
 
         code {
@@ -166,47 +173,127 @@
     <div class="container">
         <header>
             <h1>Lógica <span class="highlight">JS</span> Descomplicada</h1>
-            <p class="subtitle">Entenda como o sistema toma decisões usando a mesma lógica do seu dia a dia.</p>
+            <p class="subtitle">O guia completo: como o sistema toma decisões usando a mesma lógica do seu dia a dia.</p>
         </header>
 
+        <h3 class="section-title">📦 Guardando e Calculando</h3>
         <div class="grid">
             <div class="card">
-                <div class="icon-wrapper">📦</div>
-                <h2>O Sinal de Igual (=)</h2>
-                <p>No código, não é matemática. Significa <b>guardar uma informação</b>. É como pegar uma caixa vazia, colar uma etiqueta de identificação nela e colocar um objeto dentro.</p>
+                <div class="icon-wrapper">🏷️</div>
+                <h2>Atribuição (=)</h2>
+                <p>Significa <b>guardar algo</b>. É como colar uma etiqueta numa caixa vazia e colocar um objeto dentro. A partir dali, a caixa tem aquele valor.</p>
                 <div class="example-box">
                     <code>caixa = "Sapatos"</code>
-                    <span class="analogy">A partir de agora, o sistema sabe que a 'caixa' contém 'Sapatos'.</span>
+                    <span class="analogy">O sistema agora sabe que 'caixa' contém 'Sapatos'.</span>
                 </div>
             </div>
 
             <div class="card">
-                <div class="icon-wrapper">🔐</div>
-                <h2>Os Três Iguais (===)</h2>
-                <p>Aqui nós fazemos uma pergunta estrita: "Isso é <b>exatamente</b> idêntico àquilo?". É o que o sistema usa para verificar se a senha que você digitou bate com a do banco de dados.</p>
+                <div class="icon-wrapper">🧮</div>
+                <h2>Aritméticos (+, -, *, /)</h2>
+                <p>A matemática do caixa de supermercado. Soma, subtrai, multiplica e divide valores numéricos.</p>
                 <div class="example-box">
-                    <code>senhaDigitada === senhaSalva</code>
-                    <span class="analogy">Se for idêntica, acesso liberado. Qualquer erro mínimo, acesso negado.</span>
+                    <code>total = preco + frete</code>
+                    <span class="analogy">Calcula o valor final da compra do cliente.</span>
                 </div>
             </div>
 
+            <div class="card">
+                <div class="icon-wrapper">🍕</div>
+                <h2>Resto da Divisão (%)</h2>
+                <p>Mostra <b>o que sobrou</b>. Se você tem 5 pedaços de pizza para dividir entre 2 pessoas, cada um come 2 e <b>sobra 1</b>.</p>
+                <div class="example-box">
+                    <code>5 % 2 // Resultado: 1</code>
+                    <span class="analogy">Muito usado para saber se um número é par ou ímpar.</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-title">⚖️ Fazendo Perguntas ao Sistema</h3>
+        <div class="grid">
+            <div class="card">
+                <div class="icon-wrapper">🔐</div>
+                <h2>Estritamente Igual (===)</h2>
+                <p>Pergunta: "Isso é <b>exatamente idêntico</b>?". Usado para validar senhas no banco de dados.</p>
+                <div class="example-box">
+                    <code>senhaDigitada === senhaSalva</code>
+                    <span class="analogy">Se a senha bater, acesso liberado. Se não, bloqueia.</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper">🚫</div>
+                <h2>Diferente de (!==)</h2>
+                <p>É o segurança da balada com uma "lista negra". Ele pergunta: "Você é <b>diferente</b> dessa pessoa que está banida?".</p>
+                <div class="example-box">
+                    <code>usuario !== "Hacker"</code>
+                    <span class="analogy">Se não for o Hacker, pode entrar no site.</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper">🎢</div>
+                <h2>Maior/Menor (> e <)</h2>
+                <p>A placa da montanha-russa: "Você é maior que 1,50m?". Permite comparar tamanhos, idades ou preços.</p>
+                <div class="example-box">
+                    <code>idade >= 18</code>
+                    <span class="analogy">Verifica se a pessoa é maior ou igual a 18 anos.</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-title">🧠 Tomando Decisões (Lógicos)</h3>
+        <div class="grid">
             <div class="card">
                 <div class="icon-wrapper">🤝</div>
                 <h2>A Regra do "E" (&&)</h2>
-                <p>Exige que <b>todas as condições</b> sejam cumpridas juntas. Pense num financiamento de carro: você precisa ter nome limpo <b>E</b> renda suficiente. Falhou em um, o crédito é negado.</p>
+                <p>Exige que <b>tudo seja verdade</b>. Num financiamento, você precisa de nome limpo <b>E</b> renda alta. Se falhar em um, não aprova.</p>
                 <div class="example-box">
-                    <code>nomeLimpo && rendaSuficiente</code>
-                    <span class="analogy">Ambas as coisas precisam ser verdadeiras para aprovar.</span>
+                    <code>nomeLimpo && rendaAlta</code>
+                    <span class="analogy">Aprova o crédito só se os dois requisitos forem cumpridos.</span>
                 </div>
             </div>
 
             <div class="card">
                 <div class="icon-wrapper">🚇</div>
                 <h2>A Regra do "Ou" (||)</h2>
-                <p>Serve para dar <b>opções flexíveis</b>. Pense na catraca do metrô: ela libera sua entrada se você passar o bilhete <b>OU</b> o cartão de crédito. Basta uma opção funcionar.</p>
+                <p>Dá <b>opções</b>. A catraca do metrô abre se você passar o Bilhete <b>OU</b> o Cartão. Basta um funcionar.</p>
                 <div class="example-box">
                     <code>bilhete || cartaoCredito</code>
-                    <span class="analogy">Se qualquer um dos dois for válido, a catraca abre.</span>
+                    <span class="analogy">Qualquer um dos dois sendo válido, a catraca abre.</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper">🔄</div>
+                <h2>O Interruptor ( ! )</h2>
+                <p>O sinal de exclamação <b>inverte</b> as coisas. Se a luz está ligada, ele desliga. Se algo é Verdadeiro, vira Falso.</p>
+                <div class="example-box">
+                    <code>!contaBloqueada</code>
+                    <span class="analogy">Lê-se: "Se a conta NÃO estiver bloqueada, deixe logar".</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-title">🚀 Truques Modernos (Nível Sênior)</h3>
+        <div class="grid">
+            <div class="card">
+                <div class="icon-wrapper">🔋</div>
+                <h2>O Plano B (??)</h2>
+                <p>Chamado <i>Nullish Coalescing</i>. Significa: "Use esse valor; mas se ele não existir, use este plano B".</p>
+                <div class="example-box">
+                    <code>fotoUsuario ?? fotoPadrao</code>
+                    <span class="analogy">Se o usuário não enviou foto de perfil, exibe a silhueta cinza padrão.</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper">🕵️‍♂️</div>
+                <h2>Pergunta Segura (?.)</h2>
+                <p>Chamado <i>Optional Chaining</i>. Tenta buscar uma informação profunda sem travar o sistema se ela não existir.</p>
+                <div class="example-box">
+                    <code>cliente?.endereco?.cep</code>
+                    <span class="analogy">Se o cliente não tiver endereço cadastrado, apenas ignora em vez de dar erro fatal.</span>
                 </div>
             </div>
         </div>
